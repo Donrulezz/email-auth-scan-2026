@@ -1,0 +1,594 @@
+{
+ "generated": "2026-10-25T10:42:49+00:00",
+ "source": "mailpassed.com own scan: Tranco top list (registrable domains), public DNS + MTA-STS policy fetch",
+ "overview": {
+  "domains": 100000,
+  "scan_errors": 0,
+  "nxdomain": 296,
+  "live": 99704,
+  "dns_unknown_any_field": {
+   "count": 377,
+   "base": 99704,
+   "pct": 0.38,
+   "base_label": "live domains"
+  },
+  "deadline_hit": 103,
+  "unknown_by_field": {
+   "mx": 261,
+   "spf": 261,
+   "dmarc": 281,
+   "sts": 327,
+   "tlsrpt": 352
+  },
+  "with_mx": {
+   "count": 72910,
+   "base": 99704,
+   "pct": 73.1,
+   "base_label": "live domains"
+  },
+  "with_spf": {
+   "count": 71313,
+   "base": 99704,
+   "pct": 71.5,
+   "base_label": "live domains"
+  },
+  "with_dmarc": {
+   "count": 59908,
+   "base": 99704,
+   "pct": 60.1,
+   "base_label": "live domains"
+  },
+  "with_mta_sts": {
+   "count": 2071,
+   "base": 99704,
+   "pct": 2.1,
+   "base_label": "live domains"
+  },
+  "with_tls_rpt": {
+   "count": 2506,
+   "base": 99704,
+   "pct": 2.5,
+   "base_label": "live domains"
+  },
+  "median_ms_per_domain": 290,
+  "scan_window": [
+   "2026-10-25T09:40:46+00:00",
+   "2026-10-25T10:28:24+00:00"
+  ]
+ },
+ "findings": {
+  "mta_sts_time_bomb": {
+   "m365_mx_domains": 13333,
+   "m365_with_mta_sts_txt": {
+    "count": 558,
+    "base": 13333,
+    "pct": 4.2,
+    "base_label": "M365-hosted domains"
+   },
+   "m365_enforce": {
+    "count": 278,
+    "base": 13333,
+    "pct": 2.1,
+    "base_label": "M365-hosted domains"
+   },
+   "m365_testing": 209,
+   "time_bomb": {
+    "count": 267,
+    "base": 278,
+    "pct": 96.0,
+    "base_label": "M365-hosted domains (MX *.mail.protection.outlook.com) with an enforce policy"
+   },
+   "wildcard_trap": {
+    "count": 11,
+    "base": 278,
+    "pct": 4.0,
+    "base_label": "M365-hosted domains (MX *.mail.protection.outlook.com) with an enforce policy"
+   },
+   "ready_for_mx_microsoft": {
+    "count": 0,
+    "base": 278,
+    "pct": 0.0,
+    "base_label": "M365-hosted domains (MX *.mail.protection.outlook.com) with an enforce policy"
+   },
+   "time_bomb_median_max_age_days": 7.0,
+   "already_on_mx_microsoft": 142,
+   "already_on_mx_microsoft_broken": 0,
+   "enforce_policies": 966,
+   "already_broken": {
+    "count": 4,
+    "base": 966,
+    "pct": 0.41,
+    "base_label": "domains with a fetchable enforce policy"
+   },
+   "partially_uncovered_mx": {
+    "count": 11,
+    "base": 966,
+    "pct": 1.1,
+    "base_label": "domains with a fetchable enforce policy"
+   },
+   "enforce_without_mx_lines": 0,
+   "enforce_policies_behind_invalid_tls_excluded": 18,
+   "why": "Microsoft is moving Exchange Online's inbound MX from <tenant>.mail.protection.outlook.com to <tenant>.<cell>.mx.microsoft: new domains since July 2026, existing domains later (no date announced yet). Senders that apply MTA-STS (Gmail and Microsoft 365 among them) check every MX name against the policy's mx: lines and, in enforce mode, refuse to deliver to a name that is not listed. 267 of 278 M365-hosted domains with an enforce policy (96.0%) list only the old Microsoft name. The day their admin switches the MX record as Microsoft asks, without editing mta-sts.txt and bumping the id in the same change, mail from those senders queues and then bounces. Fixing the file is not enough on its own: senders keep the cached copy until the id changes or max_age runs out (median 7.0 days here). Another 11 list \"*.mx.microsoft\", which looks ready but does not match the real two-label names, because an RFC 8461 wildcard covers exactly one label. Separately, 4 of 966 enforce policies (0.41%) already match none of the domain's current MX hosts. Those domains are refusing mail from MTA-STS senders today."
+  },
+  "mta_sts_cert_risk": {
+   "domains_with_mta_sts_txt": 2071,
+   "by_mode": {
+    "enforce": {
+     "ok": 913,
+     "cert_expiring_30d": 55,
+     "cert_expired": 13,
+     "cert_hostname_mismatch": 2,
+     "cert_untrusted": 3
+    },
+    "all": {
+     "ok": 1679,
+     "no_policy_host": 98,
+     "cert_expiring_30d": 95,
+     "unknown": 7,
+     "cert_expired": 24,
+     "http_non200": 76,
+     "cert_hostname_mismatch": 27,
+     "unreachable": 28,
+     "policy_invalid": 3,
+     "cert_untrusted": 15,
+     "tls_handshake_failed": 19
+    },
+    "unknown": {
+     "no_policy_host": 98,
+     "unknown": 7,
+     "http_non200": 76,
+     "cert_hostname_mismatch": 18,
+     "cert_expired": 3,
+     "unreachable": 28,
+     "policy_invalid": 3,
+     "cert_untrusted": 9,
+     "tls_handshake_failed": 19
+    },
+    "testing": {
+     "cert_expiring_30d": 39,
+     "ok": 742,
+     "cert_hostname_mismatch": 7,
+     "cert_expired": 8,
+     "cert_untrusted": 3
+    },
+    "none": {
+     "ok": 24,
+     "cert_expiring_30d": 1
+    }
+   },
+   "any_problem": {
+    "count": 385,
+    "base": 2071,
+    "pct": 18.6,
+    "base_label": "domains with an MTA-STS TXT record"
+   },
+   "tls_invalid_policy_host": {
+    "count": 85,
+    "base": 2071,
+    "pct": 4.1,
+    "base_label": "domains with an MTA-STS TXT record"
+   },
+   "enforce_tls_invalid": {
+    "count": 18,
+    "base": 986,
+    "pct": 1.8,
+    "base_label": "domains whose policy says enforce"
+   },
+   "enforce_expired": {
+    "count": 13,
+    "base": 986,
+    "pct": 1.3,
+    "base_label": "domains whose policy says enforce"
+   },
+   "enforce_expiring_30d": {
+    "count": 55,
+    "base": 986,
+    "pct": 5.6,
+    "base_label": "domains whose policy says enforce"
+   },
+   "expiring_30d_all": 95,
+   "expiring_7d_all": 9,
+   "expiring_30d_short_lived_certs": 76,
+   "non200_or_no_host": {
+    "count": 202,
+    "base": 2071,
+    "pct": 9.8,
+    "base_label": "domains with an MTA-STS TXT record"
+   },
+   "policy_content_type_not_text_plain": 17,
+   "note": "mode is read from the policy file even when the certificate fails, so 'enforce' means the owner asked for enforcement; 'unknown' = no policy body could be read at all.",
+   "why": "Senders only accept an MTA-STS policy fetched over HTTPS with a valid certificate on mta-sts.<domain>. 85 of 2,071 domains that publish the MTA-STS TXT record (4.1%) serve the policy with an expired, mismatched or untrusted certificate; 202 more have no reachable policy at all. This does not bounce mail on day one. Senders keep their cached copy until max_age, then quietly fall back to no MTA-STS, and the downgrade protection the owner set up is gone without anyone noticing (only TLS-RPT reports show it). It turns into bounces when the MX changes while the policy host is broken: senders keep enforcing the stale cached policy against the new MX until it expires. This is exactly what the Microsoft MX move will exercise. Enforce-mode domains matter most: 18 of 986 have a broken certificate and 55 expire within 30 days (76 of all 95 expiring certs are short-lived ACME certs that may still auto-renew; the rest are long-lived certs, which usually means manual renewal)."
+  },
+  "dangling_spf_includes": {
+   "domains_with_spf": 71313,
+   "domains_with_dangling_include": {
+    "count": 909,
+    "base": 71313,
+    "pct": 1.3,
+    "base_label": "domains with an SPF record"
+   },
+   "in_own_record": {
+    "count": 881,
+    "base": 71313,
+    "pct": 1.2,
+    "base_label": "domains with an SPF record"
+   },
+   "only_in_nested_provider_record": {
+    "count": 28,
+    "base": 71313,
+    "pct": 0.04,
+    "base_label": "domains with an SPF record"
+   },
+   "dangling_by_status": {
+    "nxdomain": 486,
+    "invalid": 81,
+    "nodata": 450,
+    "nospf": 73,
+    "multi": 17
+   },
+   "unique_dangling_targets": 923,
+   "dangling_targets_shared_by_2plus_domains": 73,
+   "more_than_2_void_lookups": {
+    "count": 31,
+    "base": 71313,
+    "pct": 0.04,
+    "base_label": "domains with an SPF record"
+   },
+   "registrable_domain_nxdomain": {
+    "unique_domains": 29,
+    "by_rdap_class": {
+     "invalid_tld": 15,
+     "registered": 3,
+     "no_rdap": 9,
+     "restricted": 1,
+     "rdap_error": 1
+    }
+   },
+   "takeover_risk_unregistered": {
+    "count": 0,
+    "base": 71313,
+    "pct": 0.0,
+    "base_label": "domains with an SPF record"
+   },
+   "takeover_risk_with_dmarc_enforced": 0,
+   "unique_unregistered_include_domains": 0,
+   "registered_but_not_resolving": 3,
+   "registered_pending_delete_or_redemption": 2,
+   "typo_tld_includes": 15,
+   "rdap_unknown": 10,
+   "why": "SPF is evaluated left to right. When a receiver reaches an include whose target does not exist or has no SPF record, the whole check ends in permerror (RFC 7208 section 5.2). Mail from senders listed before that include still passes; mail from senders listed after it fails SPF, and DMARC then rests on DKIM alone. 909 of 71,313 SPF-publishing domains (1.3%) have at least one such dead include, 881 in their own record and 28 only inside a provider's record, where the owner cannot see it. Nothing announces the breakage; it starts the day a vendor retires an SPF hostname. The serious case is an include whose domain is no longer registered at all: 0 domains (0.0%) point SPF at 0 unregistered domain(s). Whoever registers one can publish SPF that authorizes their own servers, and mail they send as the victim then passes SPF and, when the envelope domain aligns, DMARC too. We publish counts only and contacted no one."
+  },
+  "spf_lookup_headroom": {
+   "domains_with_one_spf": 71313,
+   "distribution": {
+    "0-4": 44653,
+    "5-8": 19277,
+    "9-10": 5296,
+    "11+": 2087
+   },
+   "near_limit_9_10": {
+    "count": 5296,
+    "base": 71313,
+    "pct": 7.4,
+    "base_label": "domains with an SPF record"
+   },
+   "over_limit_11plus": {
+    "count": 2087,
+    "base": 71313,
+    "pct": 2.9,
+    "base_label": "domains with an SPF record"
+   },
+   "multiple_spf_records": 784,
+   "top_contributors_near_limit": [
+    {
+     "provider": "(own domain)",
+     "label": "own include",
+     "domains": 1230,
+     "share_of_group": 23.2,
+     "avg_lookups": 4.5,
+     "share_of_lookups": 11.1
+    },
+    {
+     "provider": "zendesk.com",
+     "label": "Zendesk",
+     "domains": 755,
+     "share_of_group": 14.3,
+     "avg_lookups": 1.0,
+     "share_of_lookups": 1.6
+    },
+    {
+     "provider": "mailjet.com",
+     "label": "Mailjet",
+     "domains": 276,
+     "share_of_group": 5.2,
+     "avg_lookups": 1.0,
+     "share_of_lookups": 0.55
+    },
+    {
+     "provider": "mimecast.com",
+     "label": "Mimecast",
+     "domains": 260,
+     "share_of_group": 4.9,
+     "avg_lookups": 2.4,
+     "share_of_lookups": 1.2
+    },
+    {
+     "provider": "pardot.com",
+     "label": null,
+     "domains": 223,
+     "share_of_group": 4.2,
+     "avg_lookups": 1.7,
+     "share_of_lookups": 0.76
+    },
+    {
+     "provider": "mktomail.com",
+     "label": "Marketo",
+     "domains": 211,
+     "share_of_group": 4.0,
+     "avg_lookups": 1.0,
+     "share_of_lookups": 0.42
+    },
+    {
+     "provider": "stspg-customer.com",
+     "label": null,
+     "domains": 119,
+     "share_of_group": 2.2,
+     "avg_lookups": 1.0,
+     "share_of_lookups": 0.24
+    },
+    {
+     "provider": "emailsignatures365.com",
+     "label": null,
+     "domains": 113,
+     "share_of_group": 2.1,
+     "avg_lookups": 1.0,
+     "share_of_lookups": 0.23
+    },
+    {
+     "provider": "qualtrics.com",
+     "label": null,
+     "domains": 111,
+     "share_of_group": 2.1,
+     "avg_lookups": 1.0,
+     "share_of_lookups": 0.22
+    }
+   ],
+   "top_contributors_over_limit": [
+    {
+     "provider": "(own domain)",
+     "label": "own include",
+     "domains": 403,
+     "share_of_group": 19.3,
+     "avg_lookups": 7.3,
+     "share_of_lookups": 9.0
+    },
+    {
+     "provider": "zendesk.com",
+     "label": "Zendesk",
+     "domains": 271,
+     "share_of_group": 13.0,
+     "avg_lookups": 1.1,
+     "share_of_lookups": 0.9
+    },
+    {
+     "provider": "mimecast.com",
+     "label": "Mimecast",
+     "domains": 139,
+     "share_of_group": 6.7,
+     "avg_lookups": 5.6,
+     "share_of_lookups": 2.3
+    },
+    {
+     "provider": "freshdesk.com",
+     "label": "Freshdesk",
+     "domains": 85,
+     "share_of_group": 4.1,
+     "avg_lookups": 7.6,
+     "share_of_lookups": 2.0
+    },
+    {
+     "provider": "mailjet.com",
+     "label": "Mailjet",
+     "domains": 80,
+     "share_of_group": 3.8,
+     "avg_lookups": 1.0,
+     "share_of_lookups": 0.24
+    },
+    {
+     "provider": "pardot.com",
+     "label": null,
+     "domains": 70,
+     "share_of_group": 3.4,
+     "avg_lookups": 1.9,
+     "share_of_lookups": 0.4
+    },
+    {
+     "provider": "mktomail.com",
+     "label": "Marketo",
+     "domains": 65,
+     "share_of_group": 3.1,
+     "avg_lookups": 1.0,
+     "share_of_lookups": 0.2
+    },
+    {
+     "provider": "elasticemail.com",
+     "label": null,
+     "domains": 59,
+     "share_of_group": 2.8,
+     "avg_lookups": 2.1,
+     "share_of_lookups": 0.37
+    },
+    {
+     "provider": "sendinblue.com",
+     "label": "Brevo",
+     "domains": 47,
+     "share_of_group": 2.3,
+     "avg_lookups": 1.4,
+     "share_of_lookups": 0.21
+    },
+    {
+     "provider": "sendpulse.com",
+     "label": null,
+     "domains": 44,
+     "share_of_group": 2.1,
+     "avg_lookups": 1.2,
+     "share_of_lookups": 0.16
+    },
+    {
+     "provider": "mindbox.ru",
+     "label": null,
+     "domains": 43,
+     "share_of_group": 2.1,
+     "avg_lookups": 1.1,
+     "share_of_lookups": 0.15
+    }
+   ],
+   "heaviest_provider_includes": [
+    {
+     "provider": "ondmarc.com",
+     "label": null,
+     "domains": 433,
+     "avg_lookups": 5.0
+    },
+    {
+     "provider": "atlassian.net",
+     "label": "Atlassian",
+     "domains": 361,
+     "avg_lookups": 2.0
+    },
+    {
+     "provider": "elasticemail.com",
+     "label": null,
+     "domains": 532,
+     "avg_lookups": 2.0
+    },
+    {
+     "provider": "pardot.com",
+     "label": null,
+     "domains": 886,
+     "avg_lookups": 1.8
+    },
+    {
+     "provider": "mimecast.com",
+     "label": "Mimecast",
+     "domains": 1325,
+     "avg_lookups": 1.7
+    },
+    {
+     "provider": "zendesk.com",
+     "label": "Zendesk",
+     "domains": 5224,
+     "avg_lookups": 1.0
+    },
+    {
+     "provider": "stspg-customer.com",
+     "label": null,
+     "domains": 706,
+     "avg_lookups": 1.0
+    },
+    {
+     "provider": "mktomail.com",
+     "label": "Marketo",
+     "domains": 993,
+     "avg_lookups": 1.0
+    },
+    {
+     "provider": "helpscoutemail.com",
+     "label": "Help Scout",
+     "domains": 467,
+     "avg_lookups": 1.0
+    },
+    {
+     "provider": "shopify.com",
+     "label": null,
+     "domains": 376,
+     "avg_lookups": 1.0
+    }
+   ],
+   "why": "RFC 7208 caps an SPF check at 10 DNS lookups. The 11th turns the result into permerror, which Gmail and Microsoft count as an SPF failure for every message. 2,087 of 71,313 SPF-publishing domains (2.9%) are already over the limit, and 5,296 (7.4%) sit at 9 or 10, one change away. That change does not have to be theirs: when a provider adds a nested include to its own SPF record, every customer near the limit tips over at the same moment with no DNS edit on their side. The same happens when marketing adds one more sending tool. The includes most often found in near-limit records: Zendesk (14.3%), Mailjet (5.2%), Mimecast (4.9%). The most expensive single includes (average lookups each one costs): ondmarc.com (5.0), Atlassian (2.0), elasticemail.com (2.0), pardot.com (1.8)."
+  },
+  "dmarc_pct_dmarcbis": {
+   "domains_with_dmarc": 59908,
+   "pct_present": {
+    "count": 18857,
+    "base": 59908,
+    "pct": 31.5,
+    "base_label": "domains with a DMARC record"
+   },
+   "pct_100_obsolete": {
+    "count": 16986,
+    "base": 59908,
+    "pct": 28.4,
+    "base_label": "domains with a DMARC record"
+   },
+   "pct_partial_1_99": {
+    "count": 1725,
+    "base": 59908,
+    "pct": 2.9,
+    "base_label": "domains with a DMARC record"
+   },
+   "pct_0": {
+    "count": 143,
+    "base": 59908,
+    "pct": 0.24,
+    "base_label": "domains with a DMARC record"
+   },
+   "pct_invalid": 3,
+   "pct_values_top": [
+    {
+     "pct": 100,
+     "domains": 16986
+    },
+    {
+     "pct": 10,
+     "domains": 415
+    },
+    {
+     "pct": 25,
+     "domains": 319
+    },
+    {
+     "pct": 50,
+     "domains": 297
+    },
+    {
+     "pct": 5,
+     "domains": 177
+    },
+    {
+     "pct": 0,
+     "domains": 143
+    },
+    {
+     "pct": 1,
+     "domains": 117
+    },
+    {
+     "pct": 20,
+     "domains": 94
+    }
+   ],
+   "enforcing_with_pct_below_100": {
+    "count": 1515,
+    "base": 59908,
+    "pct": 2.5,
+    "base_label": "domains with a DMARC record"
+   },
+   "t_tag_adoption": {
+    "count": 94,
+    "base": 59908,
+    "pct": 0.16,
+    "base_label": "domains with a DMARC record"
+   },
+   "t_y": 18,
+   "np_tag_adoption": {
+    "count": 104,
+    "base": 59908,
+    "pct": 0.17,
+    "base_label": "domains with a DMARC record"
+   },
+   "multiple_dmarc_records": 313,
+   "why": "RFC 9989 (DMARCbis, May 2026) removed the pct= tag, because receivers only ever applied 0 and 100 consistently. Its replacement is t=y (testing). A receiver that updates to the new standard stops reading pct. 18,857 of 59,908 DMARC records (31.5%) still carry pct; most say pct=100, which is harmless. The ones that break are the 1,515 domains (2.5%) that publish p=quarantine or p=reject with pct below 100, including pct=0, often used as a 'publish reject but do not apply it yet' switch. At an updated receiver their policy jumps to full enforcement. Legitimate mail from senders they never aligned (the reason they ramped slowly) starts landing in spam or being rejected, receiver by receiver as each one upgrades, with no change on the domain's side. Only 94 domains (0.16%) use the new t= tag so far."
+  }
+ }
+}

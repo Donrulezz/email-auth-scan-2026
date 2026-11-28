@@ -1,0 +1,163 @@
+{
+ "india": {
+  "scanned": 3000,
+  "answered": 2977,
+  "receive_mail": 2057,
+  "pct": {
+   "spf_none": 11.7,
+   "spf_multi": 3.1,
+   "spf_ok": 83.1,
+   "dmarc_none_record": 32.8,
+   "dmarc_multi": 1.7,
+   "dmarc_p_none": 32.8,
+   "dmarc_quarantine": 17.1,
+   "dmarc_reject": 15.5,
+   "dmarc_rua": 43.0,
+   "enforced": 31.1,
+   "basics": 58.5,
+   "mta_sts": 0.8,
+   "tls_rpt": 1.0,
+   "spf_plusall": 0.0,
+   "spf_over10": 2.1,
+   "spf_hard": 24.9
+  },
+  "providers": [
+   [
+    "Google Workspace",
+    33.6
+   ],
+   [
+    "Other / own servers",
+    31.5
+   ],
+   [
+    "Microsoft 365",
+    12.3
+   ],
+   [
+    "Hostinger",
+    6.2
+   ],
+   [
+    "Zoho Mail",
+    5.8
+   ],
+   [
+    "GoDaddy",
+    4.1
+   ],
+   [
+    "Cloudflare Email Routing",
+    3.0
+   ],
+   [
+    "Proofpoint",
+    0.8
+   ]
+  ],
+  "no_mail_domains": 920,
+  "no_mail_locked_pct": 8.9
+ },
+ "gov": {
+  "scanned": 500,
+  "answered": 493,
+  "receive_mail": 201,
+  "pct": {
+   "spf_none": 7.0,
+   "spf_multi": 2.0,
+   "spf_plusall": 0.0,
+   "spf_over10": 0.5,
+   "spf_hard": 41.8,
+   "spf_ok": 90.5,
+   "dmarc_none_record": 17.4,
+   "dmarc_multi": 0.5,
+   "dmarc_p_none": 10.9,
+   "dmarc_quarantine": 54.2,
+   "dmarc_reject": 16.4,
+   "dmarc_rua": 67.7,
+   "enforced": 70.1,
+   "basics": 78.6,
+   "mta_sts": 0.0,
+   "tls_rpt": 0.0
+  },
+  "providers": [
+   [
+    "Other / own servers",
+    90.0
+   ],
+   [
+    "Microsoft 365",
+    5.5
+   ],
+   [
+    "Google Workspace",
+    3.5
+   ],
+   [
+    "Zoho Mail",
+    1.0
+   ]
+  ],
+  "no_mail_domains": 292,
+  "no_mail_locked_pct": 77.7
+ },
+ "global": {
+  "scanned": 3000,
+  "answered": 2993,
+  "receive_mail": 2071,
+  "pct": {
+   "spf_none": 6.1,
+   "spf_multi": 0.5,
+   "spf_plusall": 0.0,
+   "spf_over10": 2.7,
+   "spf_hard": 43.3,
+   "spf_ok": 90.7,
+   "dmarc_none_record": 14.3,
+   "dmarc_multi": 0.1,
+   "dmarc_p_none": 17.9,
+   "dmarc_quarantine": 26.0,
+   "dmarc_reject": 41.5,
+   "dmarc_rua": 77.5,
+   "enforced": 66.0,
+   "basics": 81.8,
+   "mta_sts": 4.1,
+   "tls_rpt": 5.1
+  },
+  "providers": [
+   [
+    "Other / own servers",
+    35.1
+   ],
+   [
+    "Google Workspace",
+    35.0
+   ],
+   [
+    "Microsoft 365",
+    13.7
+   ],
+   [
+    "Proofpoint",
+    8.3
+   ],
+   [
+    "Mimecast",
+    1.9
+   ],
+   [
+    "Cloudflare Email Routing",
+    1.7
+   ],
+   [
+    "Amazon SES/WorkMail",
+    1.6
+   ],
+   [
+    "Yandex",
+    1.0
+   ]
+  ],
+  "no_mail_domains": 922,
+  "no_mail_locked_pct": 24.8
+ }
+}
