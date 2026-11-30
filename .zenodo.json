@@ -1,0 +1,51 @@
+{
+  "upload_type": "dataset",
+  "title": "Email authentication scans, October 2026: SPF, DMARC and MTA-STS across the top 100,000 domains and 6,500 Indian and global domains",
+  "creators": [
+    {
+      "name": "Agarwal, Ashish"
+    }
+  ],
+  "description": "<p>Aggregate results of two public-DNS scans of email authentication records, with the scanner code.</p><ul><li><b>Top 100,000 domains</b> (Tranco list, scanned 25 Oct 2026; 99,704 live): SPF records and RFC 7208 lookup counts (2,087 SPF domains over the 10-lookup limit, 909 with an include pointing at a name that no longer exists), DMARC records and the pct= tag after RFC 9989 (18,857 DMARC records still carry pct=), and MTA-STS adoption.</li><li><b>India, government and global sample</b> (6,500 domains, scanned 23 Oct 2026): 3,000 top Indian domains, 500 Indian government domains and 3,000 global domains; DMARC presence and enforcement and mail-provider shares per group.</li></ul><p>Only public DNS was queried (plus one HTTPS GET of the public MTA-STS policy file where a domain publishes one). No individual domain is named: the files are aggregates only. A DNS scan sees configuration, not mail flow, and the numbers describe these lists on these dates.</p><p>Data (data/): CC BY 4.0. Code (code/): MIT. Method, limits and how to run the scanner are in README.md.</p>",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "email authentication",
+    "SPF",
+    "DMARC",
+    "MTA-STS",
+    "DNS",
+    "email security",
+    "internet measurement",
+    "RFC 7208",
+    "RFC 9989"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mailpassed.com/research/spf-10-lookup-limit-top-100k",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mailpassed.com/research/dmarc-pct-rfc-9989-top-100k",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mailpassed.com/research/microsoft-365-mta-sts-mx-microsoft-trap",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mailpassed.com/research/india-email-security-2026",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report",
+      "scheme": "url"
+    }
+  ]
+}
