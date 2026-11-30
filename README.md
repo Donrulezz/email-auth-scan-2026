@@ -1,5 +1,7 @@
 # Email authentication scans, October 2026 (SPF, DKIM, DMARC, MTA-STS)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24679360.svg)](https://doi.org/10.5281/zenodo.24679360)
+
 Aggregate results and the scanner code behind two public reports on [mailpassed.com](https://mailpassed.com):
 
 - **Top 100,000 domains** (Tranco list, scanned 25 Oct 2026): SPF lookup limits, dangling SPF includes, the DMARC `pct=` tag after RFC 9989, and MTA-STS on Microsoft 365. Report pages: [SPF 10-lookup limit](https://mailpassed.com/research/spf-10-lookup-limit-top-100k), [DMARC pct= after RFC 9989](https://mailpassed.com/research/dmarc-pct-rfc-9989-top-100k), [Microsoft 365 MTA-STS trap](https://mailpassed.com/research/microsoft-365-mta-sts-mx-microsoft-trap).
@@ -55,6 +57,8 @@ Please scan responsibly: modest query rates, your own resolver where possible.
 
 ## Licence and citation
 
-Code: MIT. Data (`data/`): CC BY 4.0. Please cite as: Agarwal, A. (2026). *Email authentication scans, October 2026*. mailpassed.com. https://github.com/Donrulezz/email-auth-scan-2026
+Code: MIT. Data (`data/`): CC BY 4.0. Archived on Zenodo with a DOI. Please cite as: Agarwal, A. (2026). *Email authentication scans, October 2026: SPF, DMARC and MTA-STS across the top 100,000 domains and 6,500 Indian and global domains* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24679360
+
+That DOI always points to the latest version; version 1.0.0 alone is https://doi.org/10.5281/zenodo.24679361.
 
 Questions or corrections: hello@mailpassed.com or an issue in this repository.
